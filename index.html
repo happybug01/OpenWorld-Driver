@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>OpenWorld Driver</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud">
+  <div class="hud-box" id="hud-zone">La campagne</div>
+  <div class="hud-box"><span id="hud-speed">0</span> km/h</div>
+  <div class="hud-box">Colis : <span id="hud-score">0</span> &bull; Livraisons : <span id="hud-deliv">0</span></div>
+  <div class="hud-box" id="hud-mission">Mission : récupère le colis doré</div>
+</div>
+
+<div id="banner"></div>
+
+<canvas id="minimap" width="190" height="190"></canvas>
+
+<div id="title">
+  <div class="title-card">
+    <h1>OPENWORLD DRIVER</h1>
+    <p>Un monde ouvert : grande ville à quartiers spécialisés, périphérique,
+    autoroutes, banlieue, campagne et port.</p>
+    <p class="controls">
+      <b>Z / ↑</b> accélérer &bull; <b>S / ↓</b> freiner / reculer<br>
+      <b>Q / ←</b> et <b>D / →</b> tourner &bull; <b>Espace</b> frein à main<br>
+      <b>P</b> pause &bull; <b>R</b> réinitialiser la voiture &bull; <b>M</b> son
+    </p>
+    <p>Récupère les colis <span class="gold">★</span>, puis livre-les à la balise
+    <span class="green">◆</span> pour gagner des points.</p>
+    <p class="start">Appuie sur <b>Entrée</b> pour démarrer</p>
+  </div>
+</div>
+
+<div id="touch">
+  <div class="touch-left">
+    <button id="btn-left" class="tbtn">◀</button>
+    <button id="btn-right" class="tbtn">▶</button>
+  </div>
+  <div class="touch-right">
+    <button id="btn-up" class="tbtn">▲</button>
+    <button id="btn-down" class="tbtn">▼</button>
+    <button id="btn-brake" class="tbtn small">FREIN</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
