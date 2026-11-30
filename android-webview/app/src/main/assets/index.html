@@ -2,8 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d1b2a">
 <title>OpenWorld Driver</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/logo-192.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,6 +18,7 @@
   <div class="hud-box"><span id="hud-speed">0</span> km/h</div>
   <div class="hud-box">Colis : <span id="hud-score">0</span> &bull; Livraisons : <span id="hud-deliv">0</span></div>
   <div class="hud-box" id="hud-mission">Mission : récupère le colis doré</div>
+  <div class="hud-box dim" id="hud-pad">Manette : non détectée</div>
 </div>
 
 <div id="banner"></div>
@@ -22,17 +27,19 @@
 
 <div id="title">
   <div class="title-card">
+    <img src="logo.svg" alt="OpenWorld Driver" class="logo">
     <h1>OPENWORLD DRIVER</h1>
     <p>Un monde ouvert : grande ville à quartiers spécialisés, périphérique,
     autoroutes, banlieue, campagne et port.</p>
     <p class="controls">
-      <b>Z / ↑</b> accélérer &bull; <b>S / ↓</b> freiner / reculer<br>
-      <b>Q / ←</b> et <b>D / →</b> tourner &bull; <b>Espace</b> frein à main<br>
-      <b>P</b> pause &bull; <b>R</b> réinitialiser la voiture &bull; <b>M</b> son
+      <b>Clavier</b> : Z / ↑ accélérer &bull; S / ↓ freiner &bull; Q / ← et D / → tourner &bull; Espace frein à main &bull; P pause &bull; M son<br>
+      <b>Souris</b> : clic pour démarrer, boutons tactiles cliquables<br>
+      <b>Manette</b> : stick gauche = tourner &bull; A / gâchette droite = accélérer &bull; B / gâchette gauche = freiner &bull; Start = pause
     </p>
     <p>Récupère les colis <span class="gold">★</span>, puis livre-les à la balise
     <span class="green">◆</span> pour gagner des points.</p>
-    <p class="start">Appuie sur <b>Entrée</b> pour démarrer</p>
+    <p class="start kb-only">Appuie sur <b>Entrée</b> pour démarrer</p>
+    <p class="start touch-only">👆 <b>Touche l'écran</b> pour démarrer</p>
   </div>
 </div>
 

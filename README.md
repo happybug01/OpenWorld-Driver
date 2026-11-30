@@ -27,10 +27,33 @@ python3 -m http.server 8000
 # puis ouvrir http://localhost:8000
 ```
 
-Contrôles : `Z/↑` accélérer, `S/↓` freiner/reculer, `Q/←` `D/→` tourner,
-`Espace` frein à main, `P` pause, `R` réinitialiser la voiture, `M` son,
-`Entrée` démarrer. Sur écran tactile, des boutons tactiles apparaissent
-(le jeu est donc prêt pour un habillage APK).
+Contrôles :
+
+| Entrée | Action |
+|---|---|
+| `Z / ↑` (ou clic maintenu sur ▲) | accélérer |
+| `S / ↓` (ou ▼) | freiner / reculer |
+| `Q / ←` et `D / →` (ou ◀ ▶) | tourner |
+| `Espace` (ou bouton FREIN) | frein à main (dérapage) |
+| `Entrée` / **tap sur l'écran titre** / bouton manette | démarrer |
+| `P` (ou Start manette) | pause |
+| `R` | réinitialiser la voiture |
+| `M` | son on/off |
+| **Manette** (Gamepad API) | stick gauche = tourner (analogique), A / RT = accélérer, B / LT = freiner, gâchette/épaule = frein à main, Start = pause |
+| **Souris** | clic pour démarrer, les boutons tactiles sont cliquables |
+
+Sur mobile / écran tactile : **toucher l'écran titre démarre le jeu**,
+des boutons tactiles ◀ ▶ ▲ ▼ FREIN apparaissent en bas (zones sûres
+`env(safe-area-inset-*)` gérées), la mini-carte et le HUD se réduisent,
+le canvas s'adapte à la taille et à la densité de l'écran
+(`devicePixelRatio`), orientation paysage plein écran. Le jeu est aussi
+installable en PWA (icône + plein écran via `manifest.webmanifest`).
+
+Conduite : modèle arcade réaliste — inertie, freinage long, direction
+moins vive à haute vitesse, dérapage au frein à main avec **traces de
+pneus persistantes**, poussière hors-route, **son moteur** et crissement
+de pneus (WebAudio), secousse à l'impact, cycle **jour/nuit** avec phares,
+zoom arrière à haute vitesse.
 
 ## Lancer la version terminal
 
@@ -51,15 +74,16 @@ node test_smoke.js
 ## APK prêt à télécharger (build automatique)
 
 Un workflow GitHub Actions (`.github/workflows/build-apk.yml`) compile l'APK
-à chaque push et le publie en asset de la release
+à chaque push (il resynchronise d'abord `index.html` / `style.css` /
+`game.js` / `logo.svg` dans les assets) et le publie en asset de la release
 [`apk-latest`](https://github.com/happybug01/OpenWorld-Driver/releases/tag/apk-latest)
 (APK debug-signé, installable directement sur un téléphone Android : autoriser
 « Sources inconnues », puis ouvrir `OpenWorldDriver.apk`).
 
-Le projet Android embarque la version web dans une WebView plein écran :
-`android-webview/` (les assets du jeu sont copiés dans
-`android-webview/app/src/main/assets/` — ne pas oublier de les re-copier après
-toute modification de `index.html` / `style.css` / `game.js`).
+Le projet Android embarque la version web dans une WebView plein écran
+paysage : `android-webview/`. L'**icône de l'app** est le logo volant
+(`logo.svg` côté web ; PNG générés par `tools/make_icons.py` dans
+`res/mipmap-*` + icône adaptative vectorielle dans `res/mipmap-anydpi-v26/`).
 
 ## Fabriquer un APK localement (machine avec Android Studio)
 

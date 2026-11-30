@@ -126,4 +126,26 @@ const st4 = g.getState();
 if (!(st4.player.x >= 0 && st4.player.x <= 220 * 48 && st4.player.y >= 0 && st4.player.y <= 220 * 48)) {
   throw new Error('player out of world');
 }
+
+g.press('ArrowUp', true);
+for (let i = 0; i < 240; i++) g.step(1 / 60);
+g.press('ArrowUp', false);
+const a0 = g.getState().player.angle;
+g.setPad({ active: true, steer: 1, up: true });
+for (let i = 0; i < 60; i++) g.step(1 / 60);
+g.setPad({ active: true, steer: 0, up: false });
+const a1 = g.getState().player.angle;
+console.log('gamepad steer: angle', a0.toFixed(2), '->', a1.toFixed(2));
+if (Math.abs(a1 - a0) < 0.05) throw new Error('gamepad steering failed');
+
+g.setPos(100.5 * 48, 150.5 * 48);
+g.setAngle(0);
+g.setVel(300, 0);
+g.setPad({ active: true, steer: 1, hand: true });
+const skidBefore = g.getState().skidMarks;
+for (let i = 0; i < 40; i++) g.step(1 / 60);
+g.setPad({ active: false, steer: 0, hand: false });
+const skidAfter = g.getState().skidMarks;
+console.log('skid marks:', skidBefore, '->', skidAfter);
+if (skidAfter <= skidBefore) throw new Error('no skid marks while handbrake drifting');
 console.log('ALL SMOKE TESTS PASSED');
