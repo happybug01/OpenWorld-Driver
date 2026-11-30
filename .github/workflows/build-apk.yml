@@ -32,14 +32,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Android SDK (API 34)
-        uses: android-actions/setup-android@v3
-        with:
-          api-level: '34'
-          build-tools: '34.0.0'
-
-      - name: Accept SDK licenses
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+      - name: Install Android SDK packages (API 34)
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKMGR=$(ls -d "$SDK_ROOT"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | sort -V | tail -1)
+          echo "sdkmanager: $SDKMGR"
+          yes | "$SDKMGR" --licenses
+          "$SDKMGR" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Gradle 8.7
         uses: gradle/actions/setup-gradle@v3
