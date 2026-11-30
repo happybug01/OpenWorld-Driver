@@ -14,17 +14,29 @@ collisions, mini-carte, nom de la zone affichée à l'entrée, record local.
 
 | Fichier | Rôle |
 |---|---|
-| `index.html`, `style.css`, `game.js` | Version web (navigateur / mobile) |
+| `index3d.html`, `game3d.js` | **Version 3D low-poly** (style PS1/GTA 1) : rendu 3D pur JS (projection perspective, tri par profondeur, ombres plates, brouillard, cycle jour/nuit), caméra poursuite. **C'est la version embarquée dans l'APK.** |
+| `index.html`, `style.css`, `game.js` | Version 2D vu du dessus (bouton « Passer en mode 3D ➜ » sur l'écran titre, et inversement) |
 | `driving_game.py` | Version terminal (curses) |
-| `test_smoke.js` | Test headless de la logique web (`node test_smoke.js`) |
+| `test_smoke.js` / `test_smoke3d.js` | Tests headless 2D / 3D (`node test_smoke.js`, `node test_smoke3d.js`) |
+| `logo.svg`, `icons/`, `tools/make_icons.py` | Logo + icônes web/Android |
+
+## Pourquoi une 3D « low-poly » plutôt qu'un moteur 3D classique ?
+
+Un jeu 3D photoréaliste type GTA moderne demande un moteur (Unity/Godot/Unreal)
++ des packs d'assets 3D (centaines de Mo) — impossible à produire dans le bac
+à sable. Ici, le moteur 3D est écrit en JavaScript pur (~aucune dépendance) :
+il tourne **hors-ligne dans l'APK** (WebView), sur mobile comme sur PC, avec le
+même pipeline de build automatique. Le rendu (perspective, brouillard,
+ombres plates, jour/nuit, phares) vise le look PS1 des premiers GTA.
 
 ## Lancer la version web
 
-Ouvrir `index.html` dans un navigateur, ou servir le dossier :
+Ouvrir `index3d.html` (mode 3D, celui de l'APK) ou `index.html` (mode 2D) dans
+un navigateur, ou servir le dossier :
 
 ```bash
 python3 -m http.server 8000
-# puis ouvrir http://localhost:8000
+# puis ouvrir http://localhost:8000/index3d.html
 ```
 
 Contrôles :
@@ -68,7 +80,8 @@ Contrôles : `z/s/q/d` ou flèches, `espace` frein à main, `p` pause,
 ## Test
 
 ```bash
-node test_smoke.js
+node test_smoke.js     # logique 2D
+node test_smoke3d.js   # logique + rendu 3D (projection caméra incluse)
 ```
 
 ## APK prêt à télécharger (build automatique)

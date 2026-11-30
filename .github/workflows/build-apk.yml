@@ -28,7 +28,7 @@ jobs:
 
       - name: Sync web assets into the APK
         run: |
-          cp repo/index.html repo/style.css repo/game.js repo/logo.svg repo/android-webview/app/src/main/assets/
+          cp repo/index.html repo/index3d.html repo/style.css repo/game.js repo/game3d.js repo/logo.svg repo/android-webview/app/src/main/assets/
 
       - name: Java 17
         uses: actions/setup-java@v4
