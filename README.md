@@ -48,10 +48,28 @@ Contrôles : `z/s/q/d` ou flèches, `espace` frein à main, `p` pause,
 node test_smoke.js
 ```
 
-## Fabriquer un APK (à faire sur une machine avec Android Studio)
+## APK prêt à télécharger (build automatique)
 
-Le bac à sable où ce code a été écrit ne peut pas compiler d'APK ; le jeu est
-conçu pour être embarqué tel quel. Le plus simple avec cette version web :
+Un workflow GitHub Actions (`.github/workflows/build-apk.yml`) compile l'APK
+à chaque push et le publie en asset de la release
+[`apk-latest`](https://github.com/happybug01/OpenWorld-Driver/releases/tag/apk-latest)
+(APK debug-signé, installable directement sur un téléphone Android : autoriser
+« Sources inconnues », puis ouvrir `OpenWorldDriver.apk`).
+
+Le projet Android embarque la version web dans une WebView plein écran :
+`android-webview/` (les assets du jeu sont copiés dans
+`android-webview/app/src/main/assets/` — ne pas oublier de les re-copier après
+toute modification de `index.html` / `style.css` / `game.js`).
+
+## Fabriquer un APK localement (machine avec Android Studio)
+
+```bash
+cd android-webview
+gradle assembleDebug        # ou assembleRelease avec une clé de signature
+# APK : app/build/outputs/apk/debug/app-debug.apk
+```
+
+Alternative Capacitor :
 
 ```bash
 npm install @capacitor/core @capacitor/cli
@@ -61,13 +79,6 @@ npx cap sync
 npx cap open android   # ouvre Android Studio
 # puis menu Build > Build Bundle(s) / APK > Build APK
 ```
-
-Alternative : transformer la page en PWA puis en APK via Bubblewrap
-(`npx @bubblewrap/cli init --manifest https://...`) ou PWABuilder.
-
-Autre piste avec un projet Android existant (WebView) : copier
-`index.html`, `style.css`, `game.js` dans `app/src/main/assets/` et les
-charger via `webView.loadUrl("file:///android_asset/index.html")`.
 
 ## Carte du monde
 

@@ -1,0 +1,76 @@
+name: Build APK
+
+on:
+  push:
+    branches:
+      - main
+      - vibe/openworld-driver-c102f9
+    paths:
+      - 'android-webview/**'
+      - 'index.html'
+      - 'style.css'
+      - 'game.js'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK (API 34)
+        uses: android-actions/setup-android@v3
+        with:
+          api-level: '34'
+          build-tools: '34.0.0'
+
+      - name: Accept SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+
+      - name: Gradle 8.7
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+
+      - name: Build APK (debug-signed)
+        working-directory: repo/android-webview
+        run: gradle assembleDebug --no-daemon --console=plain
+
+      - name: Prepare APK file
+        run: |
+          mkdir -p repo/dist
+          cp repo/android-webview/app/build/outputs/apk/debug/app-debug.apk repo/dist/OpenWorldDriver.apk
+          ls -la repo/dist
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenWorldDriver-apk
+          path: repo/dist/OpenWorldDriver.apk
+          retention-days: 30
+
+      - name: Publish release asset (tag apk-latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          name: OpenWorld Driver - APK (dernier build)
+          prerelease: true
+          files: repo/dist/OpenWorldDriver.apk
+          body: |
+            APK debug-signe, genere automatiquement par GitHub Actions depuis la branche `${{ github.ref_name }}` (commit `${{ github.sha }}`).
+
+            Installation sur Android : autoriser "Sources inconnues" pour le navigateur/gestionnaire de fichiers, puis ouvrir `OpenWorldDriver.apk`.
